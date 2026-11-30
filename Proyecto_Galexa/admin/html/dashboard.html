@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de administración | Galexa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../public/css/Diseño.css">
+    <link rel="stylesheet" href="../css/estilos_dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="anuncio">🛠️ <strong>Panel administrativo</strong> · Herramientas de gestión Galexa</div>
+
+    <header class="cabecera">
+        <div class="contenedor">
+            <a href="../../public/html/galexa.html" class="logo">GALEXA</a>
+            <button class="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" onclick="alternarMenu(this)">☰</button>
+            <nav class="navegacion" id="menu" aria-label="Navegación administrativa">
+                <a href="dashboard.html" class="activo" aria-current="page">Panel</a>
+                <a href="control_ventas.html">Control de ventas</a>
+                <a href="gestion_productos.html" data-admin-only>Productos</a>
+                <a href="../../public/html/galexa.html">Tienda</a>
+                <a href="#" onclick="galexaCerrarSesion(); return false;">Salir</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="seccion">
+            <div class="contenedor">
+                <div class="dashboard-intro">
+                    <div>
+                        <span class="dashboard-etiqueta">Administración</span>
+                        <h2>¿Qué necesitas gestionar?</h2>
+                        <p>Accede rápidamente a las tareas principales de Galexa. Cada área muestra datos de demostración hasta que se conecte con el sistema de gestión.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <a href="control_ventas.html" class="dashboard-card">
+                        <span class="dashboard-icono" aria-hidden="true">💳</span>
+                        <h3>Control de ventas</h3>
+                        <p>Registra operaciones, revisa el historial y genera comprobantes de demostración.</p>
+                        <strong>Abrir control de ventas →</strong>
+                    </a>
+                    <a href="gestion_productos.html" class="dashboard-card" data-admin-only>
+                        <span class="dashboard-icono" aria-hidden="true">📦</span>
+                        <h3>Gestión de productos</h3>
+                        <p>Consulta el catálogo, sus categorías y existencias de ejemplo.</p>
+                        <strong>Ver catálogo →</strong>
+                    </a>
+                    <a href="../../public/html/galexa.html" class="dashboard-card">
+                        <span class="dashboard-icono" aria-hidden="true">🏠</span>
+                        <h3>Tienda Galexa</h3>
+                        <p>Visita la experiencia pública de compra y descubre sus secciones.</p>
+                        <strong>Ir a la tienda →</strong>
+                    </a>
+                </div>
+                <p class="dashboard-nota"><strong>Modo de demostración:</strong> las ventas y el catálogo usan información de muestra; no se guardan en un sistema central.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor"><div class="pie-final">© 2026 Galexa · Panel administrativo</div></div>
+    </footer>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        function alternarMenu(btn) {
+            const abierto = document.getElementById('menu').classList.toggle('abierto');
+            btn.setAttribute('aria-expanded', abierto);
+        }
+    </script>
+</body>
+</html>

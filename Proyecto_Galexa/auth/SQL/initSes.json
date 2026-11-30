@@ -1,0 +1,8 @@
+{
+  "token": "eyJhbGciOi...",
+  "rol": "admin",
+  "nombre": "Carlos Pérez",
+  "redirectUrl": "../../admin/html/dashboard.html",
+  "trabajadorRedirectUrl": "../../admin/html/control_ventas.html",
+  "clienteRedirectUrl": "../../public/html/galexa.html"
+}

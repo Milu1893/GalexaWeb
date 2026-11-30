@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Galexa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../public/css/Diseño.css">
+    <link rel="stylesheet" href="../css/estilo_Inicio.css">
+</head>
+<body class="auth-page">
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+    <header class="cabecera">
+        <div class="contenedor">
+            <a href="../../public/html/galexa.html" class="logo">GALEXA</a>
+            <nav class="navegacion" aria-label="Navegación principal">
+                <a href="../../public/html/galexa.html">Volver a la tienda</a>
+                <a href="registro.html" class="boton-iniciar-sesion">Crear cuenta</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-main" id="main-content" tabindex="-1">
+        <div class="auth-layout">
+            <section class="auth-bienvenida">
+                <span class="auth-etiqueta">Tu hogar, más fácil</span>
+                <h1>Qué bueno tenerte de vuelta.</h1>
+                <p>Inicia sesión para consultar tus compras y mantener tu experiencia Galexa en un solo lugar.</p>
+                <div class="auth-beneficio"><span aria-hidden="true">📦</span><span>Consulta el estado de tus pedidos</span></div>
+                <div class="auth-beneficio"><span aria-hidden="true">🛡️</span><span>Accede a tu información de cuenta</span></div>
+            </section>
+
+            <section class="auth-card" aria-labelledby="titulo-login">
+                <span class="etiqueta">Bienvenido</span>
+                <h2 id="titulo-login">Iniciar sesión</h2>
+                <p>Ingresa tus datos para continuar.</p>
+
+                <form class="auth-form" id="formLogin">
+                    <div class="auth-campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" autocomplete="email" placeholder="tu@correo.com" required>
+                    </div>
+                    <div class="auth-campo">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                    <div class="auth-campo">
+                        <label for="tipoAcceso">Iniciar como</label>
+                        <select id="tipoAcceso" name="tipoAcceso" aria-describedby="ayudaTipoAcceso" required>
+                            <option value="cliente" selected>Cliente</option>
+                            <option value="admin">Administrador</option>
+                            <option value="trabajador">Trabajador</option>
+                        </select>
+                        <small id="ayudaTipoAcceso">Elige el perfil asignado a tu cuenta por Galexa.</small>
+                    </div>
+                    <button class="btn-galexa auth-submit" type="submit">Iniciar sesión</button>
+                    <p class="auth-mensaje" id="mensajeLogin" role="status" aria-live="polite"></p>
+                </form>
+
+                <a class="btn-galexa auth-home-link" href="../../public/html/galexa.html">Volver al panel principal</a>
+                <p class="auth-alternativa">¿Aún no tienes cuenta? <a href="registro.html">Crear una cuenta</a></p>
+                <p class="auth-nota">Tus datos se enviarán de forma segura al servicio de autenticación de Galexa.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="pie"><div class="contenedor"><div class="pie-final">© 2026 Galexa. Todos los derechos reservados.</div></div></footer>
+
+    <script src="../js/login.js"></script>
+    <script src="../../public/js/accessibility.js"></script>
+</body>
+</html>

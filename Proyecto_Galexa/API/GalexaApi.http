@@ -1,0 +1,11 @@
+@GalexaApi_HostAddress = http://localhost:5262
+
+### Inicia sesión con un perfil que debe coincidir con el rol guardado en la base de datos.
+POST {{GalexaApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "usuario@ejemplo.com",
+  "password": "reemplaza-con-tu-contrasena",
+  "tipoAcceso": "cliente"
+}

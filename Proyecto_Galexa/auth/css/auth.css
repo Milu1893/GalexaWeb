@@ -1,0 +1,162 @@
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(800px 420px at 85% 20%, rgba(240, 38, 147, .12), transparent 65%),
+        var(--color-blancoRosa);
+}
+.auth-main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 56px 24px;
+}
+.auth-layout {
+    width: min(100%, 1020px);
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    overflow: hidden;
+    border: 1px solid var(--color-petaloRosa);
+    border-radius: 28px;
+    background: var(--color-blanco);
+    box-shadow: 0 24px 70px rgba(69, 5, 43, .14);
+}
+.auth-bienvenida {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(32px, 5vw, 58px);
+    background:
+        radial-gradient(450px 320px at 85% 5%, rgba(240, 38, 147, .35), transparent 70%),
+        linear-gradient(145deg, var(--color-vinoOscuro), var(--color-magentaOscuro));
+    color: var(--color-blanco);
+}
+.auth-bienvenida h1 {
+    margin: 0 0 18px;
+    color: var(--color-blanco);
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+.auth-bienvenida p {
+    margin: 0 0 28px;
+    color: rgba(255,255,255,.82);
+}
+.auth-etiqueta {
+    margin-bottom: 20px;
+    color: var(--color-petaloRosa);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.auth-beneficio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: .93rem;
+    color: rgba(255,255,255,.92);
+}
+.auth-beneficio span:first-child { font-size: 1.25rem; }
+.auth-card {
+    padding: clamp(30px, 5vw, 56px);
+}
+.auth-card > .etiqueta { margin-bottom: 10px; }
+.auth-card h2 {
+    margin: 0 0 10px;
+    color: var(--color-negroPuro);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+.auth-card > p {
+    color: #666;
+}
+.auth-form {
+    display: grid;
+    gap: 18px;
+    margin-top: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.auth-campo label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--color-vinoMedio);
+    font-size: .9rem;
+    font-weight: 700;
+}
+.auth-campo input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e4d3dc;
+    border-radius: 12px;
+    background: var(--color-blancoRosa);
+    color: var(--color-negroSuave);
+    font: inherit;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.auth-campo input:focus {
+    outline: none;
+    border-color: var(--color-magentaBrillante);
+    background: var(--color-blanco);
+    box-shadow: 0 0 0 4px rgba(213,14,121,.12);
+}
+.auth-submit {
+    width: 100%;
+    justify-content: center;
+}
+.auth-home-link {
+    width: 100%;
+    justify-content: center;
+    margin-top: 16px;
+    border-color: var(--color-magentaBrillante);
+    background: transparent;
+    color: var(--color-magentaOscuro);
+}
+.auth-home-link:hover {
+    background: var(--color-blancoRosa);
+    border-color: var(--color-magentaOscuro);
+    color: var(--color-magentaOscuro);
+    box-shadow: none;
+}
+.auth-mensaje {
+    min-height: 0;
+    margin: 0;
+    color: var(--color-vinoMedio);
+    font-size: .88rem;
+}
+.auth-mensaje:not(:empty) {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--color-blancoRosa);
+}
+.auth-alternativa {
+    margin: 22px 0 12px;
+    text-align: center;
+    font-size: .92rem;
+}
+.auth-alternativa a {
+    color: var(--color-magentaOscuro);
+    font-weight: 700;
+    text-decoration: none;
+}
+.auth-alternativa a:hover { text-decoration: underline; }
+.auth-nota {
+    margin: 0;
+    color: #777;
+    font-size: .78rem;
+    line-height: 1.5;
+    text-align: center;
+}
+.auth-page .pie { padding: 20px 0; }
+.auth-page .pie-final { margin-top: 0; padding-top: 0; border-top: 0; }
+@media (max-width: 760px) {
+    .auth-main { padding: 32px 16px; }
+    .auth-layout { grid-template-columns: 1fr; }
+    .auth-bienvenida { padding: 32px; }
+    .auth-bienvenida h1 { font-size: 2rem; }
+    .auth-bienvenida p { margin-bottom: 16px; }
+    .auth-beneficio { display: none; }
+}

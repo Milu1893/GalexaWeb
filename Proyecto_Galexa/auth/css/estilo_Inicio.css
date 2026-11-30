@@ -1,0 +1,44 @@
+@import url("auth.css");
+
+form input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 0;
+    border: 1px solid #e4d3dc;
+    border-radius: 12px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+form input[type="password"]:focus {
+    border-color: var(--color-magentaBrillante);
+    box-shadow: 0 0 0 4px rgba(213, 14, 121, 0.12);
+}
+
+.contenedor-login {
+    max-width: 450px;
+    margin: 20px auto 40px;
+    padding: 0 20px;
+}
+
+.contenedor-login h2,
+.contenedor-login > p {
+    text-align: center;
+}
+
+.volver-login {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.volver-login a {
+    color: var(--color-vinoMedio);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.volver-login a:hover {
+    color: var(--color-magentaBrillante);
+    text-decoration: underline;
+}

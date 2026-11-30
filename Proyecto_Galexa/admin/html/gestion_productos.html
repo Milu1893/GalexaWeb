@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de productos | Galexa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../public/css/Diseño.css">
+    <link rel="stylesheet" href="../css/estilos_gestion.css">
+</head>
+<body class="gestion-page">
+    <div class="anuncio">🛠️ <strong>Panel administrativo</strong> · Gestión de catálogo</div>
+
+    <header class="cabecera">
+        <div class="contenedor">
+            <a href="../../public/html/galexa.html" class="logo">GALEXA</a>
+            <button class="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" onclick="alternarMenu(this)">☰</button>
+            <nav class="navegacion" id="menu" aria-label="Navegación administrativa">
+                <a href="dashboard.html">Panel</a>
+                <a href="control_ventas.html">Control de ventas</a>
+                <a href="gestion_productos.html" class="activo" aria-current="page">Productos</a>
+                <a href="../../public/html/galexa.html">Tienda</a>
+                <a href="#" onclick="galexaCerrarSesion(); return false;">Salir</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="banner-pagina corto">
+        <div class="contenedor">
+            <span class="etiqueta" style="color: var(--color-petaloRosa)">Administración</span>
+            <h1>Gestión de productos</h1>
+            <p>Administra el catálogo y revisa las existencias de Galexa desde un solo lugar.</p>
+        </div>
+    </section>
+
+    <main class="container gestion-productos">
+        <p class="descripcion-gestion">Actualiza la información de productos y consulta su disponibilidad.</p>
+        <p class="aviso-gestion"><strong>Vista de demostración:</strong> los datos son de ejemplo y las acciones de registro, búsqueda, edición y desactivación aún no están conectadas.</p>
+
+        <section class="panel-gestion" aria-labelledby="titulo-registro">
+            <h2 id="titulo-registro">Añadir producto</h2>
+            <form class="formulario-gestion">
+                <div class="campo-gestion">
+                    <label for="codigo">Código</label>
+                    <input id="codigo" name="codigo" type="text" placeholder="Ej. GAL-009" required>
+                </div>
+                <div class="campo-gestion">
+                    <label for="producto">Nombre del producto</label>
+                    <input id="producto" name="producto" type="text" placeholder="Ej. Licuadora" required>
+                </div>
+                <div class="campo-gestion">
+                    <label for="marca">Marca</label>
+                    <input id="marca" name="marca" type="text" placeholder="Ej. Oster">
+                </div>
+                <div class="campo-gestion">
+                    <label for="categoria">Tipo / categoría</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="">Seleccionar categoría</option>
+                        <option>Refrigeración</option>
+                        <option>Televisores</option>
+                        <option>Lavado</option>
+                        <option>Cocina</option>
+                        <option>Climatización</option>
+                    </select>
+                </div>
+                <div class="campo-gestion">
+                    <label for="precio">Precio unitario (S/)</label>
+                    <input id="precio" name="precio" type="number" min="0" step="0.01" placeholder="0.00" required>
+                </div>
+                <div class="campo-gestion">
+                    <label for="stock">Stock</label>
+                    <input id="stock" name="stock" type="number" min="0" step="1" placeholder="0" required>
+                </div>
+                <div class="campo-gestion">
+                    <label for="serie">Número de serie</label>
+                    <input id="serie" name="serie" type="text" placeholder="Si corresponde">
+                </div>
+                <div class="campo-gestion">
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option>Disponible</option>
+                        <option>No disponible</option>
+                    </select>
+                </div>
+                <div class="acciones-gestion">
+                    <button type="submit" class="btn btn-primary" disabled>Guardar producto</button>
+                    <button type="reset" class="btn btn-secundario">Limpiar campos</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel-gestion" aria-labelledby="titulo-listado">
+            <h2 id="titulo-listado">Productos registrados</h2>
+            <div class="barra-gestion">
+                <div class="campo-gestion buscador-gestion">
+                    <label for="buscar">Buscar producto</label>
+                    <input id="buscar" type="search" placeholder="Nombre, código o serie" disabled>
+                </div>
+                <p>8 productos de ejemplo</p>
+            </div>
+            <div class="tabla-gestion table-responsive" role="region" aria-label="Listado de productos" tabindex="0">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Producto</th>
+                            <th scope="col">Marca</th>
+                            <th scope="col">Precio unitario</th>
+                            <th scope="col">Stock</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>GAL-001</td><td>Refrigeración</td><td>Refrigeradora No Frost 300 L</td><td>—</td><td>S/ 1,499</td><td>12</td><td><span class="estado disponible">Disponible</span></td><td><button type="button" class="btn btn-editar" disabled>Editar</button></td></tr>
+                        <tr><td>GAL-002</td><td>Televisores</td><td>Smart TV 55&quot; 4K UHD</td><td>—</td><td>S/ 1,799</td><td>5</td><td><span class="estado disponible">Disponible</span></td><td><button type="button" class="btn btn-editar" disabled>Editar</button></td></tr>
+                        <tr><td>GAL-003</td><td>Lavado</td><td>Lavadora Carga Frontal 11 kg</td><td>—</td><td>S/ 1,699</td><td>8</td><td><span class="estado disponible">Disponible</span></td><td><button type="button" class="btn btn-editar" disabled>Editar</button></td></tr>
+                        <tr><td>GAL-004</td><td>Cocina</td><td>Microondas Digital 25 L</td><td>—</td><td>S/ 329</td><td>19</td><td><span class="estado disponible">Disponible</span></td><td><button type="button" class="btn btn-editar" disabled>Editar</button></td></tr>
+                        <tr><td>GAL-005</td><td>Climatización</td><td>Aire Acondicionado Split 12 000 BTU</td><td>—</td><td>S/ 1,599</td><td>2</td><td><span class="estado bajo">Stock bajo</span></td><td><button type="button" class="btn btn-editar" disabled>Editar</button></td></tr>
+                        <tr><td>GAL-006</td><td>Cocina</td><td>Cafetera Automática</td><td>—</td><td>S/ 249</td><td>15</td><td><span class="estado disponible">Disponible</span></td><td><button type="button" class="btn btn-editar" disabled>Editar</button></td></tr>
+                        <tr><td>GAL-007</td><td>Lavado</td><td>Secadora de Ropa 9 kg</td><td>—</td><td>S/ 1,299</td><td>6</td><td><span class="estado disponible">Disponible</span></td><td><button type="button" class="btn btn-editar" disabled>Editar</button></td></tr>
+                        <tr><td>GAL-008</td><td>Refrigeración</td><td>Congeladora Horizontal 200 L</td><td>—</td><td>S/ 1,099</td><td>4</td><td><span class="estado disponible">Disponible</span></td><td><button type="button" class="btn btn-editar" disabled>Editar</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="nota-gestion">Los precios, códigos y cantidades son datos simulados; no representan existencias reales.</p>
+            <div class="acciones-listado">
+                <button type="button" class="btn btn-secundario" disabled>Cambiar disponibilidad</button>
+                <button type="button" class="btn btn-desactivar" disabled>Desactivar producto</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <div class="pie-final">© 2026 Galexa · Panel administrativo</div>
+        </div>
+    </footer>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        function alternarMenu(btn) {
+            const abierto = document.getElementById('menu').classList.toggle('abierto');
+            btn.setAttribute('aria-expanded', abierto);
+        }
+    </script>
+</body>
+</html>

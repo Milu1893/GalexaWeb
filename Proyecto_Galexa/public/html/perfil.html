@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil | Galexa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/Diseño.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+    <div class="anuncio">🚚 <strong>Envíos a todo el Perú</strong> · Atención cuando la necesites</div>
+    <header class="cabecera">
+        <div class="contenedor">
+            <a href="galexa.html" class="logo">GALEXA</a>
+            <button class="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" onclick="alternarMenu(this)">☰</button>
+            <nav class="navegacion" id="menu" aria-label="Navegación principal">
+                <a href="galexa.html">Inicio</a>
+                <a href="productos.html">Productos y servicios</a>
+                <a href="pedidos.html">Seguimiento de pedidos</a>
+                <a href="perfil.html" class="activo" aria-current="page">Perfil</a>
+                <a href="../../auth/html/inicioSesion.html" class="boton-iniciar-sesion">Iniciar sesión</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="banner-pagina corto">
+        <div class="contenedor">
+            <span class="etiqueta" style="color: var(--color-petaloRosa)">Tu espacio Galexa</span>
+            <h1>Tu cuenta, a tu manera.</h1>
+            <p>Accede a tu perfil para tener a mano tus pedidos, tus datos y toda la ayuda que necesitas para tu hogar.</p>
+        </div>
+    </section>
+
+    <main id="main-content" tabindex="-1">
+        <section class="seccion">
+            <div class="contenedor">
+                <div class="encabezado-seccion">
+                    <span class="etiqueta">Tu cuenta</span>
+                    <h2>¿Qué quieres hacer?</h2>
+                    <p>Inicia sesión para consultar la información asociada a tu cuenta. Esta vista previa no contiene datos personales.</p>
+                </div>
+                <div class="grid-categorias">
+                    <a href="../../auth/html/inicioSesion.html" class="categoria">
+                        <span class="emoji" aria-hidden="true">👤</span>
+                        <h3>Mis datos</h3>
+                        <p>Consulta y actualiza tu información personal.</p>
+                    </a>
+                    <a href="pedidos.html" class="categoria">
+                        <span class="emoji" aria-hidden="true">📦</span>
+                        <h3>Mis pedidos</h3>
+                        <p>Revisa el estado de una compra con tu código de pedido.</p>
+                    </a>
+                    <a href="galexa.html#contacto" class="categoria">
+                        <span class="emoji" aria-hidden="true">🎧</span>
+                        <h3>Necesito ayuda</h3>
+                        <p>Encuentra asistencia y orientación de nuestro equipo.</p>
+                    </a>
+                </div>
+                <div style="text-align:center; margin-top:36px">
+                    <a href="../../auth/html/inicioSesion.html" class="btn-galexa">Iniciar sesión</a>
+                    <p style="margin-top:16px">¿Aún no tienes cuenta? <a href="../../auth/html/registro.html">Regístrate aquí</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <div class="pie-grid">
+                <div><a href="galexa.html" class="logo">GALEXA</a><p>Electrodomésticos y productos para el hogar, con presencia a nivel nacional.</p></div>
+                <div><h4>Navega</h4><ul><li><a href="galexa.html">Inicio</a></li><li><a href="productos.html">Productos y servicios</a></li><li><a href="pedidos.html">Seguimiento de pedidos</a></li></ul></div>
+                <div><h4>Ayuda</h4><ul><li><a href="galexa.html#contacto">Contacto</a></li><li><a href="pedidos.html">Seguimiento de pedidos</a></li></ul></div>
+                <div><h4>Cuenta</h4><ul><li><a href="../../auth/html/inicioSesion.html">Iniciar sesión</a></li><li><a href="../../auth/html/registro.html">Crear cuenta</a></li></ul></div>
+            </div>
+            <div class="pie-final">© 2026 Galexa. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+    <script src="../js/auth-session.js"></script>
+    <script>
+        function alternarMenu(btn) {
+            const abierto = document.getElementById('menu').classList.toggle('abierto');
+            btn.setAttribute('aria-expanded', abierto);
+        }
+    </script>
+    <script src="../js/accessibility.js"></script>
+</body>
+</html>
