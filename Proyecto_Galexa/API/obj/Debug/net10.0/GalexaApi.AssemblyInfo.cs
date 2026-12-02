@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GalexaApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dbad2b3db5ef1f5aeca45cab0ddf346eb728f0cd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5978f5aa47cb32814b16dcad58a481be9b95e160")]
 [assembly: System.Reflection.AssemblyProductAttribute("GalexaApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GalexaApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

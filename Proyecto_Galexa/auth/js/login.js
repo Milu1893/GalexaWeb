@@ -1,5 +1,3 @@
-const API_BASE_URL = "https://localhost:7001"; // Cambia al puerto de tu API en C#
-
 document.getElementById("formLogin").addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -11,7 +9,7 @@ document.getElementById("formLogin").addEventListener("submit", async (event) =>
     mensaje.textContent = "Verificando credenciales...";
 
     try {
-        const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+        const response = await fetch("/api/auth/login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ correo, password, tipoAcceso })

@@ -33,6 +33,8 @@ var app = builder.Build();
 app.UseHttpsRedirection();
 app.UseCors("GalexaWeb");
 var galexaFiles = new PhysicalFileProvider(builder.Environment.ContentRootPath);
+var galexaImages = new PhysicalFileProvider(
+    Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", "Imagenes")));
 app.Use(async (context, next) =>
 {
     var path = context.Request.Path.Value ?? "";
@@ -100,6 +102,11 @@ app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = galexaFiles,
     RequestPath = ""
+});
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = galexaImages,
+    RequestPath = "/Imagenes"
 });
 app.UseAuthorization();
 app.MapControllers();
